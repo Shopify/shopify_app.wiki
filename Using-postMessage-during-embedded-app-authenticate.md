@@ -4,7 +4,7 @@ Merchants have to [login to the app](https://github.com/Shopify/shopify_app/blob
 
 **What needs to be updated?**
 
-Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. The following snippet covers both cases:
+Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. Returning the following Javascript snippet covers both cases:
 
 ``` Javascript
 <script type='text/javascript'>
