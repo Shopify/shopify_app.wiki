@@ -2,7 +2,7 @@ This guide will show you how to use the [postMessage](https://developer.mozilla.
 
 **How does authentication with embedded apps work?**
 
-Merchants have to [login to the app](https://github.com/Shopify/shopify_app/blob/v7.2.3/lib/shopify_app/sessions_concern.rb#L10-L12) before it can be used. The first step of this process requires the merchant to authorize the app (give the app required permissions). This means that the app has to redirect to the authorization page — `/auth/shopify?shop=myshopname`. This is done in the [#authenticate method](https://github.com/Shopify/shopify_app/blob/v7.2.3/lib/shopify_app/sessions_concern.rb#L43) in the shopify_app gem, t.
+Merchants have to [login to the app](https://github.com/Shopify/shopify_app/blob/v7.2.3/lib/shopify_app/sessions_concern.rb#L10-L12) before it can be used. The first step of this process requires the merchant to authorize the app (give the app required permissions). This means that the app has to redirect to the authorization page — `/auth/shopify?shop=myshopname`. This is done in the [#authenticate method](https://github.com/Shopify/shopify_app/blob/v7.2.3/lib/shopify_app/sessions_concern.rb#L43) in the shopify_app gem.
 
 Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. This was previously done by returning a page containing the following Javascript:
 
