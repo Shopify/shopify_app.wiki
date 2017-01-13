@@ -4,7 +4,7 @@ Merchants have to [login to the app](https://github.com/Shopify/shopify_app/blob
 
 **What needs to be updated?**
 
-Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. This is typically done by returning inline javascript(this is done in [`#redirect_javascript`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/login_protection.rb#L66-L95) in the shopify_app gem, which is called from [`#authenticate`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/sessions_concern.rb#L41-L47)). Returning the following Javascript snippet covers both cases:
+Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. This is typically done by returning inline javascript([`#redirect_javascript`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/login_protection.rb#L66-L95) in the shopify_app gem, which is called from [`#authenticate`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/sessions_concern.rb#L41-L47)). Returning the following Javascript snippet covers both cases:
 
 ``` Javascript
 <script type='text/javascript'>
