@@ -4,7 +4,7 @@ Merchants have to [login to the app](https://github.com/Shopify/shopify_app/blob
 
 **What needs to be updated?**
 
-Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. Returning the following Javascript snippet covers both cases:
+Since embedded apps are loaded in an iframe, the iframe has to change the URL of the parent. We now have to use the [postMessage method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) to change the URL when we are in an iframe. When we are not in an iframe, we can set the URL by changing `location.href`. This is typically done by returning inline javascript(this is done in [`#redirect_javascript`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/login_protection.rb#L66-L95) in the shopify_app gem, which is called from [`#authenticate`](https://github.com/Shopify/shopify_app/blob/master/lib/shopify_app/sessions_concern.rb#L41-L47)). Returning the following Javascript snippet covers both cases:
 
 ``` Javascript
 <script type='text/javascript'>
@@ -37,6 +37,6 @@ This was previously done by returning a page containing the following Javascript
 
 There was a change [proposed in Chrome 56](https://github.com/WICG/interventions/issues/16)  (scheduled for release on [Jan 31st, 2017](https://www.chromium.org/developers/calendar)) that would prevent iframes from changing the URL of their parents unless the iframe received a user gesture (e.g. user clicked on a button). After many bug reports, this change has been reverted from Chrome 56. They now show a deprecation warning instead.
 
-The Chrome team wants to make this change to prevent malicious iframes from changing the URL without the user’s permission. While they have reverted the proposed change, they want to come up with a more permissive solution in Chrome 57 (scheduled for release on [Mar 14th, 2017](https://www.chromium.org/developers/calendar)). At this point, it’s not clear what that solution is going to be.
+The Chrome team wants to change this behavior to prevent malicious iframes from changing the URL without the user’s permission. While they have reverted the proposed change, they want to come up with a more permissive solution in Chrome 57 (scheduled for release on [Mar 14th, 2017](https://www.chromium.org/developers/calendar)). At this point, it’s not clear what that solution is going to be.
 
 Given these changes, we have to future proof authentication by using the postMessage method to change URLs from iframes.
