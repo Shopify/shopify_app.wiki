@@ -37,6 +37,6 @@ This was previously done by returning a page containing the following Javascript
 
 There was a change [proposed in Chrome 56](https://github.com/WICG/interventions/issues/16)  (scheduled for release on [Jan 31st, 2017](https://www.chromium.org/developers/calendar)) that would prevent iframes from changing the URL of their parents unless the iframe received a user gesture (e.g. user clicked on a button). After many bug reports, this change has been reverted from Chrome 56. They now show a deprecation warning instead.
 
-The Chrome team wants to change this behavior to prevent malicious iframes from changing the URL without the user’s permission. While they have reverted the proposed change, they want to come up with a more permissive solution in Chrome 57 (scheduled for release on [Mar 14th, 2017](https://www.chromium.org/developers/calendar)). At this point, it’s not clear what that solution is going to be.
+The Chrome team wants to change this behavior to prevent malicious iframes from changing the URL without the user’s permission. While they have reverted the proposed change, they want to come up with a more permissive solution in Chrome 57 (scheduled for release on [Mar 14th, 2017](https://www.chromium.org/developers/calendar)). The proposed solution will give iframes the ability to change the parent's URL if the iframe ever received a user gesture. Unfortunately, this will also break authentication.
 
 Given these changes, we have to future proof authentication by using the postMessage method to change URLs from iframes.
