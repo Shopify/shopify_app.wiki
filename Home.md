@@ -1,1 +1,3 @@
-Welcome to the shopify_app wiki! now
+Welcome to the shopify_app wiki! 
+
+Polem4rch
