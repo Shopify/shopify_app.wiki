@@ -1,1 +1,1 @@
-Welcome to the shopify_app wiki!
+Welcome to the shopify_app wiki! now
